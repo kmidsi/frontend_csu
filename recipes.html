@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рецептики: все рецепты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Рецептики</a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="main-nav"><a href="index.html">Главная</a><a class="active" href="recipes.html">Все рецепты</a><a
+        href="favorites.html">Избранное <span class="fav-count">0</span></a></nav>
+  </header>
+  <main class="page-main">
+    <section class="page-intro">
+      <h1>Все рецепты.</h1>
+      <p>Выберите, что хочется именно сегодня.</p>
+    </section>
+    <section class="section catalog-section">
+      <div class="catalog-toolbar">
+        <select id="course-filter" aria-label="Категория">
+          <option value="">Все категории</option>
+        </select>
+      </div>
+      <p class="results-count" id="results-count">Загружаем рецепты...</p>
+      <div class="recipe-grid" id="all-recipes">
+        <div class="loading-state">Загружаем рецепты<span class="loader"></span></div>
+      </div>
+      <button class="button button-outline load-more" id="load-more" hidden>Показать ещё</button>
+    </section>
+  </main>
+</body>
+
+</html>
