@@ -94,7 +94,6 @@ function applyCatalogFilters() {
     return !course || recipe.course === course;
   });
 
-  // Сортировка по времени приготовления
   if (sort === 'quick') {
     filtered.sort((a, b) => {
       const timeA = Number(a.totalTime) ||
@@ -131,20 +130,17 @@ async function renderCatalog() {
     catalogData = await getRecipes();
 
     fillCourseOptions(catalogData);
-
-    // Обработчик выбора категории
+    
     document.getElementById('course-filter')?.addEventListener('change', () => {
       visibleCount = 9;
       applyCatalogFilters();
     });
 
-    // Обработчик сортировки по времени
     document.getElementById('sort-filter')?.addEventListener('change', () => {
       visibleCount = 9;
       applyCatalogFilters();
     });
 
-    // Кнопка загрузки дополнительных рецептов
     document.getElementById('load-more')?.addEventListener('click', () => {
       visibleCount += 9;
       applyCatalogFilters();
